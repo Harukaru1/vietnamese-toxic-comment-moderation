@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # One weekly PR per directory instead of one per package (the same bump used to arrive twice).
+      pip-deps:
+        patterns: ["*"]
     ignore:
       # torch comes from the CPU index (Docker, Streamlit Cloud) or Kaggle's image; Dependabot proposed an
       # invalid specifier for it (">=2.15.0+cpu": local labels only work with == and !=).
@@ -13,3 +17,6 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
