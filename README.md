@@ -14,6 +14,7 @@
 </p>
 
 <p align="center"><b><a href="https://vi-toxic-moderation.streamlit.app/">Try the live demo →</a></b></p>
+<p align="center"><sub>The free hosting may put the demo to sleep. If you see <i>"Yes, get this app back up!"</i>, click it and wait about a minute.</sub></p>
 
 <p align="center"><img src="docs/demo_youtube.png" width="760" alt="YouTube tab: share of toxic comments in a video and the moderation queues"></p>
 
