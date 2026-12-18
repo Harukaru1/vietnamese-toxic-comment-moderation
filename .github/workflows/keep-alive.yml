@@ -1,11 +1,18 @@
 name: Keep demo awake
 
-# Streamlit Community Cloud puts the demo to sleep when nobody visits it; this visits it every hour.
-# GitHub delays or skips scheduled runs under load (every 6 h gave only 1-2 real runs a day), hence hourly.
+# Streamlit Community Cloud puts the demo to sleep after about 12 hours without a visit; this opens it in a
+# real browser, since a plain HTTP request only loads the page shell and likely does not count as a visit.
+# GitHub throttles scheduled runs: neither the 6-hourly nor the hourly cron ran more than 1-2 times a day.
+# The main trigger is therefore an external scheduler that calls the workflow_dispatch API every 4 hours
+# with a fine-grained token (this repository only, Actions: read and write). The cron stays as a backup.
 on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: false
 
 jobs:
   wake:
