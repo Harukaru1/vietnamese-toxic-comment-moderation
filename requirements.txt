@@ -6,6 +6,6 @@ emoji>=2.8
 # PhoBERT (GPU recommended)
 torch>=2.2
 transformers>=4.46
-datasets>=2.19
-accelerate>=0.30
+datasets>=5.2.0
+accelerate>=1.15.0
 pyvi>=0.1.1
