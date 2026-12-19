@@ -4,5 +4,5 @@ pyvi>=0.1.1
 emoji>=2.8
 fastapi>=0.162.5
 uvicorn[standard]>=0.54.0
-gradio>=6.33.0
+gradio>=6.33.1
 pillow>=13.0.0
