@@ -29,4 +29,7 @@ jobs:
           python-version: "3.11"
       - run: pip install pip-audit
       - run: grep -vE '^(torch|--)' streamlit_app/requirements.txt > /tmp/streamlit-reqs.txt
-      - run: pip-audit -r requirements-app.txt -r /tmp/streamlit-reqs.txt
+      # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9): Pillow ImageMath integer divide/modulo on a crafted TIFF can crash.
+      # No patched release exists yet (13.0.0 is the latest). The app never decodes user images or calls ImageMath;
+      # Pillow is only a Streamlit dependency. Remove this ignore once Dependabot proposes a fixed Pillow.
+      - run: pip-audit -r requirements-app.txt -r /tmp/streamlit-reqs.txt --ignore-vuln CVE-2026-137940
